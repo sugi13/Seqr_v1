@@ -1,0 +1,72 @@
+Seqr - password app restructure:
+
+Previous:
+1. Simple UI with aside screen.
+2. Only passwords can be added no username or website link.
+3. simple CRUD is performing
+Now:
+1. Update the UI part
+2. Prioritize username or email also.
+3. Add strength checker and hide the UI part
+4. After adding the password, the suggestion open for adding password to the website.
+
+Data required:
+1. Password name - text
+2. username or email - text
+3. password  - text
+4. isVisible - false
+
+
+
+<table className="min-w-full">
+        <thead>
+          <tr className="text-left">
+            <th className="px-4 py-2">Website</th>
+            <th className="px-4 py-2">Username</th>
+            <th className="px-4 py-2">Password</th>
+            <th className="px-4 py-2">Strength</th>
+            <th className="px-4 py-2">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td className="px-4 py-2">The Sliding Mr. Bones</td>
+            <td className="px-4 py-2">Malcolm Lockyer</td>
+            <td className="px-4 py-2">1961</td>
+            <td className="px-4 py-2"></td>
+            <td className="px-4 py-2"></td>
+          </tr>
+          {/* Repeat for other rows */}
+        </tbody>
+      </table>
+      
+      {EditingItem && (
+                <div className="edit-form">
+                  <h3>Edit Password</h3>
+
+                  <input
+                    type="text"
+                    value={UpdatePassword}
+                    onChange={(e) => setUpdatePassword(e.target.value)}
+                  />
+
+                  <button onClick={handleUpdate}>Update</button>
+                  <button onClick={() => setEditingItem(null)}>Cancel</button>
+                </div>
+                
+              )}
+              
+              
+              
+                // Update Password //
+  const handleUpdate = async () => {
+    try {
+      await updateDoc(doc(PasswordDb, "Forgotten_Data", EditingItem.id), {
+        password: UpdatePassword
+      });
+
+      setEditingItem(null);
+    } catch (err) {
+      console.error(err);
+    }
+  };
